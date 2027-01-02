@@ -14,10 +14,14 @@ python3 blackjack_sloth.py
 
 Commands:
 - Enter cards: `5 10 K A`
+- `p 10 6 d 9` for a basic strategy recommendation
 - `sim` then number of hands for simulation
 - `reset`
 - `q` to quit
 
-Tested simulation shows ~41% win rate (simplified rules, no 3:2 BJ bonus).
-
-Ready to use tonight.
+## Test
+```bash
+python3 -m py_compile blackjack_sloth.py
+python3 -m unittest discover -s tests -v
+printf '5 10 K A\np 10 6 d 9\nsim\n2000\nq\n' | python3 blackjack_sloth.py
+```
